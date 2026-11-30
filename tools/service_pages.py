@@ -143,12 +143,17 @@ def make(base, s):
 # Clique no WhatsApp também vira "Iniciar finalização da compra" (InitiateCheckout),
 # o evento que a campanha de Vendas usa para otimizar: o cliente fecha a compra no WhatsApp.
 PIXEL_OLD = 'fbq("track","Lead",{content_name:t}))'
-PIXEL_NEW = 'fbq("track","Lead",{content_name:t}),fbq("track","InitiateCheckout",{content_name:t,content_category:"cnh"}))'
+PIXEL_MID = 'fbq("track","Lead",{content_name:t}),fbq("track","InitiateCheckout",{content_name:t,content_category:"cnh"}))'
+# Evento próprio "ContatoWhatsApp": vira a conversão personalizada que a campanha
+# de Vendas otimiza e que aparece como "contato" nos resultados do Gerenciador.
+PIXEL_NEW = 'fbq("track","Lead",{content_name:t}),fbq("track","InitiateCheckout",{content_name:t,content_category:"cnh"}),fbq("trackCustom","ContatoWhatsApp",{content_name:t}))'
 
 
 def add_checkout_event(page):
     if PIXEL_NEW in page:
         return page
+    if page.count(PIXEL_MID) == 1:
+        return page.replace(PIXEL_MID, PIXEL_NEW)
     if page.count(PIXEL_OLD) != 1:
         raise SystemExit("Não achei o código do pixel no clique do WhatsApp")
     return page.replace(PIXEL_OLD, PIXEL_NEW)
