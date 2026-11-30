@@ -140,15 +140,29 @@ def make(base, s):
     return page
 
 
+# Clique no WhatsApp também vira "Iniciar finalização da compra" (InitiateCheckout),
+# o evento que a campanha de Vendas usa para otimizar: o cliente fecha a compra no WhatsApp.
+PIXEL_OLD = 'fbq("track","Lead",{content_name:t}))'
+PIXEL_NEW = 'fbq("track","Lead",{content_name:t}),fbq("track","InitiateCheckout",{content_name:t,content_category:"cnh"}))'
+
+
+def add_checkout_event(page):
+    if PIXEL_NEW in page:
+        return page
+    if page.count(PIXEL_OLD) != 1:
+        raise SystemExit("Não achei o código do pixel no clique do WhatsApp")
+    return page.replace(PIXEL_OLD, PIXEL_NEW)
+
+
 def main():
     root = Path(".")
     base = (root / "index.html").read_text(encoding="utf-8")
     base = re.sub(re.escape(TABS_START) + r".*?" + re.escape(TABS_END) + r"\s*", "", base, flags=re.S)
     for s in SERVICES:
-        (root / s["file"]).write_text(make(base, s), encoding="utf-8")
+        (root / s["file"]).write_text(add_checkout_event(make(base, s)), encoding="utf-8")
     for f in ("index.html", "memes.html"):
         p = root / f
-        p.write_text(put_tabs(p.read_text(encoding="utf-8"), f), encoding="utf-8")
+        p.write_text(add_checkout_event(put_tabs(p.read_text(encoding="utf-8"), f)), encoding="utf-8")
 
     sm = (root / "sitemap.xml").read_text(encoding="utf-8")
     today = date.today().isoformat()
