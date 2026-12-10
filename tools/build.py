@@ -13,8 +13,8 @@ from datetime import date
 from pathlib import Path
 
 SITE = "https://getuliocnh.com.br"
-PHONE_DISPLAY = "(31) 2130-0101"
-PHONE_E164 = "+553121300101"
+PHONE_DISPLAY = "(31) 9841-0524"
+PHONE_E164 = "+553198410524"
 SAME_AS = [
     "https://www.facebook.com/profile.php?id=61578643142126",
     "https://www.youtube.com/@getuliocnh",
@@ -123,7 +123,7 @@ TRACKING_BODY = """<script>
     try { if (window.fbq) { fbq("track", "Contact", { content_name: source }); fbq("track", "Lead", { content_name: source }); fbq("track", "InitiateCheckout", { content_name: source, content_category: "cnh" }); fbq("trackCustom", "ContatoWhatsApp", { content_name: source }); } } catch (e) {}
   }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="wa.me/553121300101"]');
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/553198410524"]');
     if (a) send(a.getAttribute("data-src") || "botao");
   });
   document.addEventListener("gv:lead", function (e) { send(e.detail.source); });

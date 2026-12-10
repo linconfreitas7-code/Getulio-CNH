@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 SITE = "https://getuliocnh.com.br"
-WA = "https://wa.me/553121300101"
+WA = "https://wa.me/553198410524"
 
 SERVICES = [
     {
