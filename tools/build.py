@@ -124,7 +124,16 @@ TRACKING_BODY = """<script>
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/5531998410524"]');
-    if (a) send(a.getAttribute("data-src") || "botao");
+    if (!a) return;
+    send(a.getAttribute("data-src") || "botao");
+    // Com o pixel ligado, espera um instante antes de abrir o WhatsApp para o aviso chegar na Meta.
+    if (!window.gvGranted || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var u = a.href;
+    setTimeout(function () {
+      var w = window.open(u, "_blank");
+      if (w) { try { w.opener = null; } catch (x) {} } else { location.href = u; }
+    }, 300);
   });
   document.addEventListener("gv:lead", function (e) { send(e.detail.source); });
   document.addEventListener("gv:quiz", function (e) {
